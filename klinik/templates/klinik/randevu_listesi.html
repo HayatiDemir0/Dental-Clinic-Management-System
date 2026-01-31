@@ -1,0 +1,50 @@
+{% extends "klinik/base.html" %}
+
+{% block title %}Randevular{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">
+    <i class="fas fa-calendar-check"></i> Randevular
+</h1>
+
+<div class="card">
+    <div class="card-body">
+        {% if randevular %}
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Hasta</th>
+                    <th>Doktor</th>
+                    <th>Tarih</th>
+                    <th>Saat</th>
+                    <th>Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in randevular %}
+                <tr>
+                    <td>{{ r.hasta }}</td>
+                    <td>{{ r.doktor }}</td>
+                    <td>{{ r.tarih|date:"d.m.Y" }}</td>
+                    <td>{{ r.saat|time:"H:i" }}</td>
+                    <td>
+                        {% if r.durum == "bekliyor" %}
+                        <span class="badge bg-warning">Bekliyor</span>
+                        {% elif r.durum == "onaylandi" %}
+                        <span class="badge bg-primary">Onaylandı</span>
+                        {% elif r.durum == "tamamlandi" %}
+                        <span class="badge bg-success">Tamamlandı</span>
+                        {% else %}
+                        <span class="badge bg-danger">İptal</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted text-center">Henüz randevu yok.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

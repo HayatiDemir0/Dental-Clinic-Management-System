@@ -1,0 +1,246 @@
+{% extends 'doktor_panel/base.html' %}
+
+{% block title %}Hasta Geçmişi - Doktor Panel{% endblock %}
+
+{% block page_title %}Hasta Geçmişi{% endblock %}
+{% block page_subtitle %}{{ hasta.ad }} {{ hasta.soyad }} - Tüm kayıtlar{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Hasta Bilgileri -->
+    <div class="col-lg-4 mb-4">
+        <div class="custom-table">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-user text-primary"></i> Hasta Bilgileri
+                </h5>
+            </div>
+            <div class="p-4">
+                <div class="text-center mb-4">
+                    <div class="user-avatar mx-auto" style="width: 80px; height: 80px; font-size: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        {{ hasta.ad.0 }}{{ hasta.soyad.0 }}
+                    </div>
+                    <h4 class="mt-3 mb-0">{{ hasta.ad }} {{ hasta.soyad }}</h4>
+                    <p class="text-muted">{{ hasta.tc_no }}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <small class="text-muted">Telefon</small>
+                    <h6><i class="fas fa-phone text-success"></i> {{ hasta.telefon }}</h6>
+                </div>
+                
+                <div class="mb-3">
+                    <small class="text-muted">E-posta</small>
+                    <h6><i class="fas fa-envelope text-primary"></i> {{ hasta.email|default:"Belirtilmemiş" }}</h6>
+                </div>
+                
+                <div class="mb-3">
+                    <small class="text-muted">Doğum Tarihi</small>
+                    <h6><i class="fas fa-birthday-cake text-warning"></i> {{ hasta.dogum_tarihi|date:"d.m.Y" }}</h6>
+                </div>
+                
+                <div class="mb-3">
+                    <small class="text-muted">Cinsiyet</small>
+                    <h6>
+                        {% if hasta.cinsiyet == 'E' %}
+                        <i class="fas fa-mars text-info"></i> Erkek
+                        {% else %}
+                        <i class="fas fa-venus text-danger"></i> Kadın
+                        {% endif %}
+                    </h6>
+                </div>
+                
+                <div class="mb-3">
+                    <small class="text-muted">Adres</small>
+                    <p>{{ hasta.adres }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Geçmiş Kayıtlar -->
+    <div class="col-lg-8 mb-4">
+        <!-- İstatistikler -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="stat-card primary">
+                    <div class="icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>{{ randevular.count }}</h3>
+                    <p>Toplam Randevu</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="stat-card success">
+                    <div class="icon">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <h3>{{ tedaviler.count }}</h3>
+                    <p>Toplam Tedavi</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="stat-card warning">
+                    <div class="icon">
+                        <i class="fas fa-notes-medical"></i>
+                    </div>
+                    <h3>{{ tedavi_notlari.count }}</h3>
+                    <p>Tedavi Notu</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Randevular -->
+        <div class="custom-table mb-4">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-alt text-primary"></i> Randevu Geçmişi
+                </h5>
+            </div>
+            <div class="table-responsive">
+                {% if randevular %}
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Tarih & Saat</th>
+                            <th>Durum</th>
+                            <th>Katılım</th>
+                            <th>Şikayet</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for randevu in randevular %}
+                        <tr>
+                            <td>
+                                <strong>{{ randevu.tarih|date:"d.m.Y" }}</strong><br>
+                                <small class="text-muted">{{ randevu.saat|time:"H:i" }}</small>
+                            </td>
+                            <td>
+                                {% if randevu.durum == 'bekliyor' %}
+                                <span class="badge bg-warning">Bekliyor</span>
+                                {% elif randevu.durum == 'onaylandi' %}
+                                <span class="badge bg-primary">Onaylandı</span>
+                                {% elif randevu.durum == 'tamamlandi' %}
+                                <span class="badge bg-success">Tamamlandı</span>
+                                {% else %}
+                                <span class="badge bg-danger">İptal</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if randevu.katilim_durumu == 'geldi' %}
+                                <span class="badge bg-success">Geldi</span>
+                                {% elif randevu.katilim_durumu == 'gelmedi' %}
+                                <span class="badge bg-danger">Gelmedi</span>
+                                {% else %}
+                                <span class="badge bg-secondary">Beklemede</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if randevu.sikayet %}
+                                <small>{{ randevu.sikayet|truncatewords:3 }}</small>
+                                {% else %}
+                                <small class="text-muted">-</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'doktor_panel:randevu_detay' randevu.pk %}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-eye"></i> Detay
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Randevu kaydı bulunamadı.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Tedaviler -->
+        <div class="custom-table mb-4">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-procedures text-success"></i> Tedavi Geçmişi
+                </h5>
+            </div>
+            <div class="table-responsive">
+                {% if tedaviler %}
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Tedavi</th>
+                            <th>Diş No</th>
+                            <th>Ücret</th>
+                            <th>Ödenen</th>
+                            <th>Kalan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tedavi in tedaviler %}
+                        <tr>
+                            <td>{{ tedavi.tarih|date:"d.m.Y" }}</td>
+                            <td>{{ tedavi.tedavi_adi }}</td>
+                            <td>{{ tedavi.dis_no|default:"-" }}</td>
+                            <td>{{ tedavi.ucret }} ₺</td>
+                            <td>{{ tedavi.odenen }} ₺</td>
+                            <td>
+                                {% if tedavi.kalan_borc > 0 %}
+                                <span class="text-danger fw-bold">{{ tedavi.kalan_borc }} ₺</span>
+                                {% else %}
+                                <span class="text-success fw-bold">0 ₺</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-notes-medical fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Tedavi kaydı bulunamadı.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Tedavi Notları -->
+        <div class="custom-table">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-clipboard text-info"></i> Tedavi Notları
+                </h5>
+            </div>
+            <div class="p-3">
+                {% if tedavi_notlari %}
+                {% for not in tedavi_notlari %}
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="mb-1">{{ not.islem }}</h6>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i> {{ not.olusturma_tarihi|date:"d.m.Y H:i" }}
+                                {% if not.dis_no %}| <i class="fas fa-tooth"></i> Diş: {{ not.dis_no }}{% endif %}
+                            </small>
+                        </div>
+                    </div>
+                    <p class="mt-2 mb-0">{{ not.notlar }}</p>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-clipboard fa-2x text-muted mb-2"></i>
+                    <p class="text-muted small mb-0">Tedavi notu bulunamadı.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

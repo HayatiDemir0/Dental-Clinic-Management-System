@@ -1,0 +1,88 @@
+{% extends 'musteri/base.html' %}
+
+{% block title %}Randevularım - Diş Kliniği{% endblock %}
+
+{% block content %}
+<section class="hero-section" style="min-height: 250px; background: linear-gradient(135deg, #1e3c72, #2a5298);">
+    <div class="container pt-5">
+        <div class="hero-content text-center text-white">
+            <h1>Randevu Sorgula & İptal</h1>
+            <p class="lead">TC numaranız ile randevularınızı görüntüleyebilir ve iptal edebilirsiniz.</p>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <form method="GET" class="row g-3 align-items-end">
+                            <div class="col-md-8">
+                                <label class="form-label font-weight-bold">TC Kimlik Numaranız</label>
+                                <input type="text" name="tc_no" class="form-control form-control-lg" 
+                                       placeholder="11 haneli TC numaranızı girin" maxlength="11" value="{{ tc_no|default:'' }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    <i class="fas fa-search"></i> Randevuları Listele
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                {% if randevular %}
+                <div class="card border-0 shadow-lg">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="p-3">Doktor</th>
+                                    <th class="p-3">Tarih / Saat</th>
+                                    <th class="p-3">Durum</th>
+                                    <th class="p-3 text-end">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for r in randevular %}
+                                <tr>
+                                    <td class="p-3">
+                                        <strong>Dr. {{ r.doktor.ad }} {{ r.doktor.soyad }}</strong><br>
+                                        <small class="text-muted">{{ r.doktor.get_uzmanlik_display }}</small>
+                                    </td>
+                                    <td class="p-3">
+                                        <i class="far fa-calendar-alt text-primary"></i> {{ r.tarih }}<br>
+                                        <i class="far fa-clock text-primary"></i> {{ r.saat }}
+                                    </td>
+                                    <td class="p-3 align-middle">
+                                        {% if r.durum == 'iptal' %}
+                                            <span class="badge bg-danger">İptal Edildi</span>
+                                        {% elif r.durum == 'tamamlandi' %}
+                                            <span class="badge bg-secondary">Tamamlandı</span>
+                                        {% else %}
+                                            <span class="badge bg-success">Aktif</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="p-3 text-end align-middle">
+                                        {% if r.durum != 'iptal' %}
+                                        <a href="{% url 'musteri:randevu_iptal' r.pk %}" 
+                                           class="btn btn-outline-danger btn-sm"
+                                           onclick="return confirm('Bu randevuyu iptal etmek istediğinizden emin misiniz?')">
+                                            <i class="fas fa-times"></i> İptal Et
+                                        </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

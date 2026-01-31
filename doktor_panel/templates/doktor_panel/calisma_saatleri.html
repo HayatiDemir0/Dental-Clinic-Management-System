@@ -1,0 +1,180 @@
+{% extends 'doktor_panel/base.html' %}
+
+{% block title %}Çalışma Saatleri - Doktor Panel{% endblock %}
+
+{% block page_title %}Çalışma Saatleri{% endblock %}
+{% block page_subtitle %}Haftalık çalışma programınızı yönetin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <!-- Mevcut Çalışma Günleri -->
+        <div class="custom-table mb-4">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-week text-primary"></i> Haftalık Program
+                </h5>
+            </div>
+            <div class="table-responsive">
+                {% if calisma_gunleri %}
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Gün</th>
+                            <th>Başlangıç Saati</th>
+                            <th>Bitiş Saati</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for gun in calisma_gunleri %}
+                        <tr>
+                            <td><strong>{{ gun.get_gun_display }}</strong></td>
+                            <td>{{ gun.baslangic_saati|time:"H:i" }}</td>
+                            <td>{{ gun.bitis_saati|time:"H:i" }}</td>
+                            <td>
+                                {% if gun.aktif %}
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check"></i> Aktif
+                                </span>
+                                {% else %}
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-times"></i> Pasif
+                                </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Henüz çalışma günü eklenmemiş.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Çalışma Günü Ekle/Düzenle -->
+    <div class="col-lg-4 mb-4">
+        <div class="custom-table">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-plus-circle text-success"></i> Çalışma Günü Ekle/Düzenle
+                </h5>
+            </div>
+            <div class="p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Gün *</label>
+                        <select name="gun" class="form-select" required>
+                            <option value="">Gün Seçiniz</option>
+                            <option value="0">Pazartesi</option>
+                            <option value="1">Salı</option>
+                            <option value="2">Çarşamba</option>
+                            <option value="3">Perşembe</option>
+                            <option value="4">Cuma</option>
+                            <option value="5">Cumartesi</option>
+                            <option value="6">Pazar</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Başlangıç Saati *</label>
+                        <input type="time" name="baslangic_saati" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Bitiş Saati *</label>
+                        <input type="time" name="bitis_saati" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="aktif" id="aktif" checked>
+                            <label class="form-check-label" for="aktif">
+                                Aktif
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-save"></i> Kaydet
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Bilgilendirme -->
+        <div class="custom-table mt-4">
+            <div class="p-3 border-bottom bg-info text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle"></i> Bilgi
+                </h6>
+            </div>
+            <div class="p-3">
+                <ul class="mb-0" style="padding-left: 20px;">
+                    <li class="mb-2">Aynı gün için birden fazla kayıt eklerseniz, son eklenen geçerli olur.</li>
+                    <li class="mb-2">Pasif olarak işaretlenen günlerde randevu alınamaz.</li>
+                    <li class="mb-2">Çalışma saatleriniz dışında randevu oluşturulamaz.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Örnek Haftalık Program -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="custom-table">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-day text-warning"></i> Haftalık Özet
+                </h5>
+            </div>
+            <div class="p-4">
+                <div class="row">
+                    {% for i in "0123456" %}
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center">
+                                <h6 class="mb-3">
+                                    {% if i == "0" %}Pazartesi
+                                    {% elif i == "1" %}Salı
+                                    {% elif i == "2" %}Çarşamba
+                                    {% elif i == "3" %}Perşembe
+                                    {% elif i == "4" %}Cuma
+                                    {% elif i == "5" %}Cumartesi
+                                    {% else %}Pazar
+                                    {% endif %}
+                                </h6>
+                                {% with gun_found=False %}
+                                {% for gun in calisma_gunleri %}
+                                    {% if gun.gun|stringformat:"s" == i %}
+                                        {% if gun.aktif %}
+                                        <div class="text-success">
+                                            <i class="fas fa-check-circle fa-2x mb-2"></i>
+                                            <p class="mb-0 small">{{ gun.baslangic_saati|time:"H:i" }} - {{ gun.bitis_saati|time:"H:i" }}</p>
+                                        </div>
+                                        {% else %}
+                                        <div class="text-secondary">
+                                            <i class="fas fa-times-circle fa-2x mb-2"></i>
+                                            <p class="mb-0 small">Pasif</p>
+                                        </div>
+                                        {% endif %}
+                                    {% endif %}
+                                {% endfor %}
+                                {% endwith %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

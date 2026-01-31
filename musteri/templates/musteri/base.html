@@ -1,0 +1,277 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Diş Kliniği{% endblock %}</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        :root {
+            --primary-color: #00a8cc;
+            --secondary-color: #0097b2;
+            --accent-color: #05c3dd;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            font-size: 2.2rem;
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.active {
+            color: white !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: white;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+        
+        .btn-appointment {
+            background: white;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-appointment:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0,168,204,0.9), rgba(0,151,178,0.9)), 
+                        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200') center/cover;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border: none;
+            color: white;
+            padding: 12px 40px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #34495e);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 80px;
+        }
+        
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        footer ul li {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'musteri:anasayfa' %}">
+                <i class="fas fa-tooth"></i>
+                Diş Kliniği
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'anasayfa' %}active{% endif %}" 
+                           href="{% url 'musteri:anasayfa' %}">
+                            <i class="fas fa-home"></i> Ana Sayfa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'hakkimizda' %}active{% endif %}" 
+                           href="{% url 'musteri:hakkimizda' %}">
+                            <i class="fas fa-info-circle"></i> Hakkımızda
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'doktorlarimiz' %}active{% endif %}" 
+                           href="{% url 'musteri:doktorlarimiz' %}">
+                            <i class="fas fa-user-md"></i> Doktorlarımız
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'randevularim' %}active{% endif %}" 
+                           href="{% url 'musteri:randevularim' %}">
+                            <i class="fas fa-search-plus"></i> Randevu Sorgula/İptal
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'iletisim' %}active{% endif %}" 
+                           href="{% url 'musteri:iletisim' %}">
+                            <i class="fas fa-envelope"></i> İletişim
+                        </a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-appointment" href="{% url 'musteri:randevu_al' %}">
+                            <i class="fas fa-calendar-plus"></i> Randevu Al
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="container mt-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="border-radius: 15px;">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-tooth"></i> Diş Kliniği</h5>
+                    <p>Modern teknoloji ve uzman kadromuzla gülümsemenize değer katıyoruz.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Hızlı Bağlantılar</h5>
+                    <ul>
+                        <li><a href="{% url 'musteri:anasayfa' %}"><i class="fas fa-chevron-right"></i> Ana Sayfa</a></li>
+                        <li><a href="{% url 'musteri:randevu_al' %}"><i class="fas fa-chevron-right"></i> Randevu Al</a></li>
+                        <li><a href="{% url 'musteri:randevularim' %}"><i class="fas fa-chevron-right"></i> Randevu Sorgula/İptal</a></li>
+                        <li><a href="{% url 'musteri:doktorlarimiz' %}"><i class="fas fa-chevron-right"></i> Doktorlarımız</a></li>
+                        <li><a href="{% url 'musteri:iletisim' %}"><i class="fas fa-chevron-right"></i> İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>İletişim Bilgileri</h5>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Atatürk Cad. No: 123, İzmir</li>
+                        <li><i class="fas fa-phone"></i> +90 (232) 123 45 67</li>
+                        <li><i class="fas fa-envelope"></i> info@disklinigi.com</li>
+                        <li><i class="fas fa-clock"></i> Pazartesi - Cumartesi: 09:00 - 19:00</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center pt-3">
+                <p>&copy; 2026 Diş Kliniği. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

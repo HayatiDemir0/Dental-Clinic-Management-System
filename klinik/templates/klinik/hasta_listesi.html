@@ -1,0 +1,122 @@
+{% extends 'klinik/base.html' %}
+
+{% block title %}Hasta Listesi - Diş Hekimi{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 mb-3">
+            <i class="fas fa-users text-primary"></i> Hasta Listesi
+        </h1>
+    </div>
+</div>
+
+<!-- Arama Formu -->
+<div class="row mb-4">
+    <div class="col-md-8">
+        <form method="get" class="d-flex">
+            <input type="text" name="q" class="form-control form-control-lg" 
+                   placeholder="Hasta adı, soyadı, TC No veya telefon ile ara..." 
+                   value="{{ sorgu }}">
+            <button type="submit" class="btn btn-primary ms-2">
+                <i class="fas fa-search"></i> Ara
+            </button>
+            {% if sorgu %}
+            <a href="{% url 'klinik:hasta_listesi' %}" class="btn btn-secondary ms-2">
+                <i class="fas fa-times"></i> Temizle
+            </a>
+            {% endif %}
+        </form>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="/admin/klinik/hasta/add/" class="btn btn-success btn-lg" target="_blank">
+            <i class="fas fa-plus"></i> Yeni Hasta Ekle
+        </a>
+    </div>
+</div>
+
+<!-- Hasta Tablosu -->
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-list"></i> 
+        Toplam {{ hastalar.count }} hasta
+        {% if sorgu %}
+        <span class="text-white-50">({{ hastalar.count }} sonuç bulundu: "{{ sorgu }}")</span>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        {% if hastalar %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Ad Soyad</th>
+                        <th>TC Kimlik No</th>
+                        <th>Telefon</th>
+                        <th>Doğum Tarihi</th>
+                        <th>Cinsiyet</th>
+                        <th>Kayıt Tarihi</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hasta in hastalar %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>
+                            <strong>{{ hasta.ad }} {{ hasta.soyad }}</strong>
+                        </td>
+                        <td>{{ hasta.tc_no }}</td>
+                        <td>
+                            <i class="fas fa-phone text-success"></i> {{ hasta.telefon }}
+                        </td>
+                        <td>{{ hasta.dogum_tarihi|date:"d.m.Y" }}</td>
+                        <td>
+                            {% if hasta.cinsiyet == 'E' %}
+                            <span class="badge bg-info">
+                                <i class="fas fa-mars"></i> Erkek
+                            </span>
+                            {% else %}
+                            <span class="badge bg-danger">
+                                <i class="fas fa-venus"></i> Kadın
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td>{{ hasta.kayit_tarihi|date:"d.m.Y H:i" }}</td>
+                        <td>
+                            <a href="{% url 'klinik:hasta_detay' hasta.pk %}" 
+                               class="btn btn-sm btn-primary" 
+                               title="Detayları Gör">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="/admin/klinik/hasta/{{ hasta.pk }}/change/" 
+                               class="btn btn-sm btn-warning" 
+                               target="_blank"
+                               title="Düzenle">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-user-slash fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">
+                {% if sorgu %}
+                "{{ sorgu }}" için hasta bulunamadı
+                {% else %}
+                Henüz hasta kaydı bulunmamaktadır
+                {% endif %}
+            </h4>
+            <a href="/admin/klinik/hasta/add/" class="btn btn-success mt-3" target="_blank">
+                <i class="fas fa-plus"></i> İlk Hastayı Ekle
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

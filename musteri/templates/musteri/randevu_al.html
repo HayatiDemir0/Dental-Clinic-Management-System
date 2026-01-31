@@ -1,0 +1,229 @@
+{% extends 'musteri/base.html' %}
+
+{% block title %}Randevu Al - Diş Kliniği{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero-section" style="min-height: 300px;">
+    <div class="container">
+        <div class="hero-content text-center">
+            <h1>Randevu Al</h1>
+            <p class="lead">Size en uygun tarih ve saatte randevunuzu oluşturun</p>
+        </div>
+    </div>
+</section>
+
+<!-- Appointment Form -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-header text-white text-center py-4" 
+                         style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+                        <h3 class="mb-0">
+                            <i class="fas fa-calendar-plus"></i> Randevu Formu
+                        </h3>
+                    </div>
+                    <div class="card-body p-5">
+                        <form method="post" id="appointmentForm">
+                            {% csrf_token %}
+                            
+                            <div class="row mb-4">
+                                <div class="col-12 mb-3">
+                                    <h5 class="text-primary border-bottom pb-2">
+                                        <i class="fas fa-user"></i> Kişisel Bilgiler
+                                    </h5>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Ad <span class="text-danger">*</span></label>
+                                    <input type="text" name="ad" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Soyad <span class="text-danger">*</span></label>
+                                    <input type="text" name="soyad" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">TC Kimlik No <span class="text-danger">*</span></label>
+                                    <input type="text" name="tc_no" class="form-control form-control-lg" 
+                                           maxlength="11" pattern="[0-9]{11}" required>
+                                    <small class="text-muted">11 haneli TC kimlik numaranız</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Telefon <span class="text-danger">*</span></label>
+                                    <input type="tel" name="telefon" class="form-control form-control-lg" 
+                                           placeholder="0532 123 45 67" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">E-posta</label>
+                                    <input type="email" name="email" class="form-control form-control-lg" 
+                                           placeholder="ornek@email.com">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Doğum Tarihi <span class="text-danger">*</span></label>
+                                    <input type="date" name="dogum_tarihi" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Cinsiyet <span class="text-danger">*</span></label>
+                                    <select name="cinsiyet" class="form-select form-select-lg" required>
+                                        <option value="">Seçiniz...</option>
+                                        <option value="E">Erkek</option>
+                                        <option value="K">Kadın</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Adres <span class="text-danger">*</span></label>
+                                    <textarea name="adres" class="form-control" rows="2" required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-12 mb-3">
+                                    <h5 class="text-primary border-bottom pb-2">
+                                        <i class="fas fa-calendar-check"></i> Randevu Bilgileri
+                                    </h5>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Doktor <span class="text-danger">*</span></label>
+                                    <select name="doktor" class="form-select form-select-lg" required>
+                                        <option value="">Doktor Seçiniz...</option>
+                                        {% for doktor in doktorlar %}
+                                        <option value="{{ doktor.id }}">
+                                            Dr. {{ doktor.ad }} {{ doktor.soyad }} - {{ doktor.get_uzmanlik_display }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Tarih <span class="text-danger">*</span></label>
+                                    <input type="date" name="tarih" class="form-control form-control-lg" 
+                                           min="{{ today }}" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Saat <span class="text-danger">*</span></label>
+                                    <select name="saat" class="form-select form-select-lg" required>
+                                        <option value="">Saat Seçiniz...</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="09:30">09:30</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="10:30">10:30</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="11:30">11:30</option>
+                                        <option value="12:00">12:00</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="13:30">13:30</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="14:30">14:30</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="15:30">15:30</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="16:30">16:30</option>
+                                        <option value="17:00">17:00</option>
+                                        <option value="17:30">17:30</option>
+                                        <option value="18:00">18:00</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Şikayet / Not</label>
+                                    <textarea name="sikayet" class="form-control" rows="3" 
+                                              placeholder="Şikayetinizi veya notlarınızı buraya yazabilirsiniz..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i>
+                                <strong>Bilgilendirme:</strong> Randevunuz oluşturulduktan sonra size onay için telefon ile ulaşılacaktır.
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary-custom btn-lg">
+                                    <i class="fas fa-check"></i> Randevu Oluştur
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="row mt-4 g-3">
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm text-center p-3">
+                            <i class="fas fa-clock fa-2x text-primary mb-2"></i>
+                            <h6>Hızlı İşlem</h6>
+                            <small class="text-muted">2 dakikada randevu</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm text-center p-3">
+                            <i class="fas fa-phone fa-2x text-success mb-2"></i>
+                            <h6>Onay Araması</h6>
+                            <small class="text-muted">Size ulaşacağız</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm text-center p-3">
+                            <i class="fas fa-shield-alt fa-2x text-warning mb-2"></i>
+                            <h6>Güvenli</h6>
+                            <small class="text-muted">Bilgileriniz güvende</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Working Hours -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock text-primary"></i> Çalışma Saatlerimiz
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-6 mb-3">
+                                <h6 class="text-primary">Hafta İçi</h6>
+                                <p class="mb-0">Pazartesi - Cuma</p>
+                                <p class="text-muted">09:00 - 19:00</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h6 class="text-primary">Cumartesi</h6>
+                                <p class="mb-0">Cumartesi</p>
+                                <p class="text-muted">09:00 - 17:00</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-danger mb-0">
+                                <i class="fas fa-ban"></i> Pazar günleri kapalıyız
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Bugünün tarihini al ve minimum tarih olarak ayarla
+    const today = new Date().toISOString().split('T')[0];
+    document.querySelector('input[name="tarih"]').min = today;
+    
+    // Form validation
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+        const tcNo = document.querySelector('input[name="tc_no"]').value;
+        if (tcNo.length !== 11) {
+            e.preventDefault();
+            alert('TC Kimlik numarası 11 haneli olmalıdır!');
+            return false;
+        }
+    });
+</script>
+{% endblock %}

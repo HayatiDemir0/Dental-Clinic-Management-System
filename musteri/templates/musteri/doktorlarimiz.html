@@ -1,0 +1,148 @@
+{% extends 'musteri/base.html' %}
+
+{% block title %}Doktorlarımız - Diş Kliniği{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero-section" style="min-height: 300px;">
+    <div class="container">
+        <div class="hero-content text-center">
+            <h1>Doktorlarımız</h1>
+            <p class="lead">Alanında uzman ve deneyimli ekibimiz</p>
+        </div>
+    </div>
+</section>
+
+<!-- Doctors List -->
+<section class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Uzman Kadromuz</h2>
+            <p class="text-muted">Gülümsemeniz için çalışan profesyoneller</p>
+        </div>
+
+        {% if doktorlar %}
+        <div class="row g-4">
+            {% for doktor in doktorlar %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-4">
+                            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center"
+                                style="width: 120px; height: 120px;">
+                                <i class="fas fa-user-md fa-4x"></i>
+                            </div>
+                        </div>
+                        <h4 class="mb-2" style="color: var(--dark-color);">
+                            Dr. {{ doktor.ad }} {{ doktor.soyad }}
+                        </h4>
+                        <p class="text-primary mb-3">
+                            <i class="fas fa-stethoscope"></i> {{ doktor.get_uzmanlik_display }}
+                        </p>
+                        <hr>
+                        <div class="text-start">
+                            <p class="mb-2">
+                                <i class="fas fa-phone text-success"></i>
+                                <strong>Telefon:</strong> {{ doktor.telefon }}
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-envelope text-primary"></i>
+                                <strong>E-posta:</strong> {{ doktor.email }}
+                            </p>
+                            <p class="mb-0">
+                                <i class="fas fa-certificate text-warning"></i>
+                                <strong>Diploma No:</strong> {{ doktor.diploma_no }}
+                            </p>
+                        </div>
+                        <div class="mt-4">
+                            <a href="{% url 'musteri:randevu_al' %}" class="btn btn-primary-custom w-100">
+                                <i class="fas fa-calendar-plus"></i> Randevu Al
+                            </a>
+                        </div>
+                        <div class="mt-4">
+                            <a href="{% url 'musteri:doktor_detay' doktor.pk %}"
+                                class="btn btn-outline-primary w-100 mb-2">
+                                <i class="fas fa-info-circle"></i> Detaylı Bilgi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-user-md fa-5x text-muted mb-4"></i>
+            <h4 class="text-muted">Şu anda aktif doktor bulunmamaktadır.</h4>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Specialties -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Uzmanlık Alanlarımız</h2>
+            <p class="text-muted">Her alanda size hizmet veriyoruz</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-teeth fa-3x text-primary mb-3"></i>
+                        <h5>Genel Diş Hekimliği</h5>
+                        <p class="text-muted small">Rutin kontrol, temizlik, dolgu ve temel tedaviler</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-tooth fa-3x text-success mb-3"></i>
+                        <h5>Ortodonti</h5>
+                        <p class="text-muted small">Tel tedavisi, şeffaf plak ve diş düzeltme</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-child fa-3x text-warning mb-3"></i>
+                        <h5>Pedodonti</h5>
+                        <p class="text-muted small">Çocuk diş hekimliği ve koruyucu tedaviler</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-notes-medical fa-3x text-danger mb-3"></i>
+                        <h5>Endodonti</h5>
+                        <p class="text-muted small">Kanal tedavisi ve kök ucu cerrahisi</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-grin-beam fa-3x text-info mb-3"></i>
+                        <h5>Periodontoloji</h5>
+                        <p class="text-muted small">Diş eti hastalıkları ve tedavileri</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-procedures fa-3x text-secondary mb-3"></i>
+                        <h5>Protez</h5>
+                        <p class="text-muted small">İmplant, köprü ve tam protez uygulamaları</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,223 @@
+{% extends 'doktor_panel/base.html' %}
+
+{% block title %}Randevu Detay - Doktor Panel{% endblock %}
+
+{% block page_title %}Randevu Detayı{% endblock %}
+{% block page_subtitle %}{{ randevu.hasta }} - {{ randevu.tarih|date:"d.m.Y" }} {{ randevu.saat|time:"H:i" }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Sol Kolon - Randevu Bilgileri -->
+    <div class="col-lg-8 mb-4">
+        <!-- Randevu Kartı -->
+        <div class="custom-table mb-4">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle text-primary"></i> Randevu Bilgileri
+                </h5>
+            </div>
+            <div class="p-4">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Hasta</label>
+                        <div class="h5">
+                            <a href="{% url 'doktor_panel:hasta_gecmisi' randevu.hasta.pk %}" class="text-decoration-none">
+                                {{ randevu.hasta }}
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Telefon</label>
+                        <div class="h5">
+                            <i class="fas fa-phone text-success"></i> {{ randevu.hasta.telefon }}
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Tarih & Saat</label>
+                        <div class="h5">
+                            <i class="fas fa-calendar"></i> {{ randevu.tarih|date:"d.m.Y" }}
+                            <i class="fas fa-clock ms-2"></i> {{ randevu.saat|time:"H:i" }}
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Oluşturma Tarihi</label>
+                        <div class="h6">{{ randevu.olusturma_tarihi|date:"d.m.Y H:i" }}</div>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <label class="text-muted small">Şikayet / Not</label>
+                        <div>{{ randevu.sikayet|default:"Belirtilmemiş" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Durum Güncelleme -->
+        <div class="custom-table mb-4">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-edit text-warning"></i> Randevu Durumunu Güncelle
+                </h5>
+            </div>
+            <div class="p-4">
+                <form method="post" action="{% url 'doktor_panel:randevu_durum_guncelle' randevu.pk %}">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Randevu Durumu</label>
+                            <select name="durum" class="form-select form-select-lg">
+                                <option value="bekliyor" {% if randevu.durum == 'bekliyor' %}selected{% endif %}>Bekliyor</option>
+                                <option value="onaylandi" {% if randevu.durum == 'onaylandi' %}selected{% endif %}>Onaylandı</option>
+                                <option value="tamamlandi" {% if randevu.durum == 'tamamlandi' %}selected{% endif %}>Tamamlandı</option>
+                                <option value="iptal" {% if randevu.durum == 'iptal' %}selected{% endif %}>İptal</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Katılım Durumu</label>
+                            <select name="katilim_durumu" class="form-select form-select-lg">
+                                <option value="beklemede" {% if randevu.katilim_durumu == 'beklemede' %}selected{% endif %}>Beklemede</option>
+                                <option value="geldi" {% if randevu.katilim_durumu == 'geldi' %}selected{% endif %}>Geldi</option>
+                                <option value="gelmedi" {% if randevu.katilim_durumu == 'gelmedi' %}selected{% endif %}>Gelmedi</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Durumu Güncelle
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tedavi Notu Ekleme -->
+        <div class="custom-table mb-4">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-plus-circle text-success"></i> Tedavi Notu Ekle
+                </h5>
+            </div>
+            <div class="p-4">
+                <form method="post" action="{% url 'doktor_panel:tedavi_notu_ekle' randevu.pk %}">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label class="form-label">İşlem (Dolgu, Kanal, vb.)</label>
+                            <input type="text" name="islem" class="form-control" placeholder="Örn: Dolgu" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Diş No</label>
+                            <input type="text" name="dis_no" class="form-control" placeholder="Örn: 18">
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Tedavi Notları</label>
+                            <textarea name="notlar" class="form-control" rows="4" placeholder="Detaylı tedavi notlarınızı buraya yazın..." required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Notu Kaydet
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tedavi Notları Geçmişi -->
+        <div class="custom-table">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-history text-info"></i> Tedavi Notları Geçmişi
+                </h5>
+            </div>
+            <div class="p-4">
+                {% if tedavi_notlari %}
+                {% for not in tedavi_notlari %}
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="d-flex justify-content-between mb-2">
+                        <strong class="text-primary">{{ not.islem }}</strong>
+                        <small class="text-muted">{{ not.olusturma_tarihi|date:"d.m.Y H:i" }}</small>
+                    </div>
+                    {% if not.dis_no %}
+                    <div class="mb-2">
+                        <span class="badge bg-info">Diş No: {{ not.dis_no }}</span>
+                    </div>
+                    {% endif %}
+                    <p class="mb-0">{{ not.notlar }}</p>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-notes-medical fa-3x text-muted mb-3"></i>
+                    <p class="text-muted mb-0">Henüz tedavi notu eklenmemiş.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Sağ Kolon - Hasta Bilgileri ve Geçmiş -->
+    <div class="col-lg-4 mb-4">
+        <!-- Hasta Bilgileri -->
+        <div class="custom-table mb-4">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-user text-primary"></i> Hasta Bilgileri
+                </h5>
+            </div>
+            <div class="p-3">
+                <div class="mb-3">
+                    <label class="text-muted small">TC Kimlik No</label>
+                    <div>{{ randevu.hasta.tc_no }}</div>
+                </div>
+                <div class="mb-3">
+                    <label class="text-muted small">Doğum Tarihi</label>
+                    <div>{{ randevu.hasta.dogum_tarihi|date:"d.m.Y" }}</div>
+                </div>
+                <div class="mb-3">
+                    <label class="text-muted small">Cinsiyet</label>
+                    <div>{{ randevu.hasta.get_cinsiyet_display }}</div>
+                </div>
+                <div class="mb-3">
+                    <label class="text-muted small">E-posta</label>
+                    <div>{{ randevu.hasta.email|default:"Belirtilmemiş" }}</div>
+                </div>
+                <a href="{% url 'doktor_panel:hasta_gecmisi' randevu.hasta.pk %}" class="btn btn-primary w-100">
+                    <i class="fas fa-history"></i> Hasta Geçmişini Gör
+                </a>
+            </div>
+        </div>
+
+        <!-- Önceki Randevular -->
+        <div class="custom-table">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-clock text-warning"></i> Önceki Randevular
+                </h5>
+            </div>
+            <div class="p-3">
+                {% if onceki_randevular %}
+                {% for r in onceki_randevular %}
+                <div class="mb-2 pb-2 border-bottom">
+                    <div class="d-flex justify-content-between">
+                        <small>{{ r.tarih|date:"d.m.Y" }} {{ r.saat|time:"H:i" }}</small>
+                        <span class="badge bg-secondary">{{ r.get_durum_display }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="text-muted small mb-0">İlk randevu</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Geri Dön Butonu -->
+<div class="row">
+    <div class="col-12">
+        <a href="{% url 'doktor_panel:randevularim' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Randevulara Geri Dön
+        </a>
+    </div>
+</div>
+{% endblock %}

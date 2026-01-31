@@ -1,0 +1,137 @@
+{% extends 'doktor_panel/base.html' %}
+
+{% block title %}Randevularım - Doktor Panel{% endblock %}
+
+{% block page_title %}Randevularım{% endblock %}
+{% block page_subtitle %}Tüm randevularınızı görüntüleyin ve yönetin{% endblock %}
+
+{% block content %}
+<!-- Filtreleme -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="custom-table">
+            <div class="p-3">
+                <form method="get" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Tarih</label>
+                        <input type="date" name="tarih" class="form-control" value="{{ tarih }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Durum</label>
+                        <select name="durum" class="form-select">
+                            <option value="">Tümü</option>
+                            <option value="bekliyor" {% if durum == 'bekliyor' %}selected{% endif %}>Bekliyor</option>
+                            <option value="onaylandi" {% if durum == 'onaylandi' %}selected{% endif %}>Onaylandı</option>
+                            <option value="tamamlandi" {% if durum == 'tamamlandi' %}selected{% endif %}>Tamamlandı</option>
+                            <option value="iptal" {% if durum == 'iptal' %}selected{% endif %}>İptal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Katılım</label>
+                        <select name="katilim" class="form-select">
+                            <option value="">Tümü</option>
+                            <option value="beklemede" {% if katilim == 'beklemede' %}selected{% endif %}>Beklemede</option>
+                            <option value="geldi" {% if katilim == 'geldi' %}selected{% endif %}>Geldi</option>
+                            <option value="gelmedi" {% if katilim == 'gelmedi' %}selected{% endif %}>Gelmedi</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Filtrele
+                            </button>
+                            <a href="{% url 'doktor_panel:randevularim' %}" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Temizle
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Randevular Tablosu -->
+<div class="row">
+    <div class="col-12">
+        <div class="custom-table">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-alt text-primary"></i> 
+                    Randevular ({{ randevular.count }} adet)
+                </h5>
+            </div>
+            <div class="table-responsive">
+                {% if randevular %}
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Saat</th>
+                            <th>Hasta</th>
+                            <th>Telefon</th>
+                            <th>Şikayet</th>
+                            <th>Durum</th>
+                            <th>Katılım</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for randevu in randevular %}
+                        <tr>
+                            <td><strong>{{ randevu.tarih|date:"d.m.Y" }}</strong></td>
+                            <td>{{ randevu.saat|time:"H:i" }}</td>
+                            <td>
+                                <a href="{% url 'doktor_panel:hasta_gecmisi' randevu.hasta.pk %}" class="text-decoration-none">
+                                    {{ randevu.hasta }}
+                                </a>
+                            </td>
+                            <td>{{ randevu.hasta.telefon }}</td>
+                            <td>{{ randevu.sikayet|default:"-"|truncatewords:5 }}</td>
+                            <td>
+                                {% if randevu.durum == 'bekliyor' %}
+                                <span class="badge bg-warning">Bekliyor</span>
+                                {% elif randevu.durum == 'onaylandi' %}
+                                <span class="badge bg-primary">Onaylandı</span>
+                                {% elif randevu.durum == 'tamamlandi' %}
+                                <span class="badge bg-success">Tamamlandı</span>
+                                {% else %}
+                                <span class="badge bg-danger">İptal</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if randevu.katilim_durumu == 'geldi' %}
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check"></i> Geldi
+                                </span>
+                                {% elif randevu.katilim_durumu == 'gelmedi' %}
+                                <span class="badge bg-danger">
+                                    <i class="fas fa-times"></i> Gelmedi
+                                </span>
+                                {% else %}
+                                <span class="badge bg-secondary">Beklemede</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'doktor_panel:randevu_detay' randevu.pk %}" 
+                                   class="btn btn-sm btn-primary">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-calendar-times fa-4x text-muted mb-3"></i>
+                    <h5 class="text-muted">Randevu Bulunamadı</h5>
+                    <p class="text-muted">Filtreleme kriterlerine uygun randevu bulunamadı.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

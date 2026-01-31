@@ -1,0 +1,254 @@
+{% extends 'klinik/base.html' %}
+
+{% block title %}{{ hasta.ad }} {{ hasta.soyad }} - Hasta Detayı{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{% url 'klinik:hasta_listesi' %}" class="btn btn-outline-secondary mb-3">
+            <i class="fas fa-arrow-left"></i> Hasta Listesine Dön
+        </a>
+        <h1 class="display-4">
+            <i class="fas fa-user-circle text-primary"></i> 
+            {{ hasta.ad }} {{ hasta.soyad }}
+        </h1>
+    </div>
+</div>
+
+<!-- Hasta Bilgileri -->
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-info-circle"></i> Hasta Bilgileri
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">TC Kimlik No</h6>
+                        <p class="lead">{{ hasta.tc_no }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">Doğum Tarihi</h6>
+                        <p class="lead">{{ hasta.dogum_tarihi|date:"d.m.Y" }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">Cinsiyet</h6>
+                        <p class="lead">
+                            {% if hasta.cinsiyet == 'E' %}
+                            <span class="badge bg-info">
+                                <i class="fas fa-mars"></i> Erkek
+                            </span>
+                            {% else %}
+                            <span class="badge bg-danger">
+                                <i class="fas fa-venus"></i> Kadın
+                            </span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">Telefon</h6>
+                        <p class="lead">
+                            <i class="fas fa-phone text-success"></i> {{ hasta.telefon }}
+                        </p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">E-posta</h6>
+                        <p class="lead">
+                            {% if hasta.email %}
+                            <i class="fas fa-envelope text-primary"></i> {{ hasta.email }}
+                            {% else %}
+                            <span class="text-muted">Belirtilmemiş</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">Kayıt Tarihi</h6>
+                        <p class="lead">{{ hasta.kayit_tarihi|date:"d.m.Y H:i" }}</p>
+                    </div>
+                    <div class="col-12">
+                        <h6 class="text-muted">Adres</h6>
+                        <p class="lead">{{ hasta.adres }}</p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="/admin/klinik/hasta/{{ hasta.pk }}/change/" 
+                       class="btn btn-warning" 
+                       target="_blank">
+                        <i class="fas fa-edit"></i> Bilgileri Düzenle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Özet Kartlar -->
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body text-center stat-card">
+                <i class="fas fa-calendar-alt text-primary"></i>
+                <h3>{{ randevular.count }}</h3>
+                <p>Toplam Randevu</p>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-body text-center stat-card">
+                <i class="fas fa-procedures text-success"></i>
+                <h3>{{ tedaviler.count }}</h3>
+                <p>Toplam Tedavi</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body text-center stat-card">
+                <i class="fas fa-lira-sign text-danger"></i>
+                <h3>{{ toplam_borc|floatformat:2 }}</h3>
+                <p>Toplam Borç (₺)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Randevular -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-calendar-check"></i> Randevular</span>
+                <a href="/admin/klinik/randevu/add/?hasta={{ hasta.pk }}" 
+                   class="btn btn-sm btn-light" 
+                   target="_blank">
+                    <i class="fas fa-plus"></i> Yeni Randevu
+                </a>
+            </div>
+            <div class="card-body">
+                {% if randevular %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Saat</th>
+                                <th>Doktor</th>
+                                <th>Durum</th>
+                                <th>Şikayet</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for randevu in randevular %}
+                            <tr>
+                                <td><strong>{{ randevu.tarih|date:"d.m.Y" }}</strong></td>
+                                <td>{{ randevu.saat|time:"H:i" }}</td>
+                                <td>{{ randevu.doktor }}</td>
+                                <td>
+                                    {% if randevu.durum == 'bekliyor' %}
+                                    <span class="badge bg-warning">Bekliyor</span>
+                                    {% elif randevu.durum == 'onaylandi' %}
+                                    <span class="badge bg-primary">Onaylandı</span>
+                                    {% elif randevu.durum == 'tamamlandi' %}
+                                    <span class="badge bg-success">Tamamlandı</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">İptal</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ randevu.sikayet|default:"-" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Henüz randevu bulunmamaktadır.</p>
+                    <a href="/admin/klinik/randevu/add/?hasta={{ hasta.pk }}" 
+                       class="btn btn-primary" 
+                       target="_blank">
+                        <i class="fas fa-plus"></i> İlk Randevuyu Oluştur
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tedaviler -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-procedures"></i> Tedavi Geçmişi</span>
+                <a href="/admin/klinik/tedavi/add/?hasta={{ hasta.pk }}" 
+                   class="btn btn-sm btn-light" 
+                   target="_blank">
+                    <i class="fas fa-plus"></i> Yeni Tedavi
+                </a>
+            </div>
+            <div class="card-body">
+                {% if tedaviler %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Tedavi</th>
+                                <th>Diş No</th>
+                                <th>Doktor</th>
+                                <th>Ücret</th>
+                                <th>Ödenen</th>
+                                <th>Kalan</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for tedavi in tedaviler %}
+                            <tr>
+                                <td><strong>{{ tedavi.tarih|date:"d.m.Y" }}</strong></td>
+                                <td>{{ tedavi.tedavi_adi }}</td>
+                                <td>{{ tedavi.dis_no|default:"-" }}</td>
+                                <td>{{ tedavi.doktor }}</td>
+                                <td>{{ tedavi.ucret }} ₺</td>
+                                <td>{{ tedavi.odenen }} ₺</td>
+                                <td>
+                                    {% if tedavi.kalan_borc > 0 %}
+                                    <span class="text-danger fw-bold">{{ tedavi.kalan_borc }} ₺</span>
+                                    {% else %}
+                                    <span class="text-success fw-bold">0 ₺</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if tedavi.kalan_borc == 0 %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check"></i> Ödendi
+                                    </span>
+                                    {% elif tedavi.odenen > 0 %}
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-exclamation"></i> Kısmi
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-times"></i> Ödenmedi
+                                    </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-notes-medical fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Henüz tedavi kaydı bulunmamaktadır.</p>
+                    <a href="/admin/klinik/tedavi/add/?hasta={{ hasta.pk }}" 
+                       class="btn btn-success" 
+                       target="_blank">
+                        <i class="fas fa-plus"></i> İlk Tedaviyi Ekle
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,197 @@
+{% extends 'doktor_panel/base.html' %}
+
+{% block title %}Dashboard - Doktor Panel{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Hoş geldiniz Dr. {{ doktor.ad }} {{ doktor.soyad }}{% endblock %}
+
+{% block content %}
+<!-- İstatistik Kartları -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="stat-card primary">
+            <div class="icon">
+                <i class="fas fa-calendar-day"></i>
+            </div>
+            <h3>{{ bugunun_randevulari.count }}</h3>
+            <p>Bugünkü Randevu</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card warning">
+            <div class="icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <h3>{{ bekleyen_randevular }}</h3>
+            <p>Bekleyen Randevu</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card success">
+            <div class="icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <h3>{{ bugun_gelen }}</h3>
+            <p>Bugün Gelen Hasta</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card danger">
+            <div class="icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h3>{{ bu_ay_randevular }}</h3>
+            <p>Bu Ay Toplam</p>
+        </div>
+    </div>
+</div>
+
+<!-- Bugünkü Randevular -->
+<div class="row mb-4">
+    <div class="col-lg-8 mb-4">
+        <div class="custom-table">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-check text-primary"></i> Bugünkü Randevular
+                </h5>
+            </div>
+            <div class="table-responsive">
+                {% if bugunun_randevulari %}
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Saat</th>
+                            <th>Hasta</th>
+                            <th>Durum</th>
+                            <th>Katılım</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for randevu in bugunun_randevulari %}
+                        <tr>
+                            <td><strong>{{ randevu.saat|time:"H:i" }}</strong></td>
+                            <td>{{ randevu.hasta }}</td>
+                            <td>
+                                {% if randevu.durum == 'bekliyor' %}
+                                <span class="badge bg-warning">Bekliyor</span>
+                                {% elif randevu.durum == 'onaylandi' %}
+                                <span class="badge bg-primary">Onaylandı</span>
+                                {% elif randevu.durum == 'tamamlandi' %}
+                                <span class="badge bg-success">Tamamlandı</span>
+                                {% else %}
+                                <span class="badge bg-danger">İptal</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if randevu.katilim_durumu == 'geldi' %}
+                                <span class="badge bg-success">Geldi</span>
+                                {% elif randevu.katilim_durumu == 'gelmedi' %}
+                                <span class="badge bg-danger">Gelmedi</span>
+                                {% else %}
+                                <span class="badge bg-secondary">Beklemede</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'doktor_panel:randevu_detay' randevu.pk %}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-eye"></i> Detay
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Bugün için randevunuz bulunmamaktadır.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Yaklaşan Randevular -->
+    <div class="col-lg-4 mb-4">
+        <div class="custom-table">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-0">
+                    <i class="fas fa-bell text-warning"></i> Yaklaşan Randevular
+                </h5>
+            </div>
+            <div class="p-3">
+                {% if yaklasan_randevular %}
+                {% for randevu in yaklasan_randevular %}
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong>{{ randevu.hasta }}</strong><br>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i> {{ randevu.tarih|date:"d.m.Y" }}<br>
+                                <i class="fas fa-clock"></i> {{ randevu.saat|time:"H:i" }}
+                            </small>
+                        </div>
+                        <a href="{% url 'doktor_panel:randevu_detay' randevu.pk %}" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                    <p class="text-muted small mb-0">Yaklaşan randevu yok</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hızlı Erişim -->
+<div class="row">
+    <div class="col-12">
+        <h5 class="mb-3">Hızlı Erişim</h5>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a href="{% url 'doktor_panel:randevularim' %}" class="text-decoration-none">
+            <div class="stat-card primary">
+                <div class="icon">
+                    <i class="fas fa-list"></i>
+                </div>
+                <p class="mb-0">Tüm Randevular</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a href="{% url 'doktor_panel:calisma_saatleri' %}" class="text-decoration-none">
+            <div class="stat-card success">
+                <div class="icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <p class="mb-0">Çalışma Saatleri</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a href="/admin/" target="_blank" class="text-decoration-none">
+            <div class="stat-card warning">
+                <div class="icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <p class="mb-0">Admin Panel</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a href="/" target="_blank" class="text-decoration-none">
+            <div class="stat-card danger">
+                <div class="icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <p class="mb-0">Ana Site</p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

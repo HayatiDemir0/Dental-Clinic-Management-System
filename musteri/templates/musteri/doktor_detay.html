@@ -1,0 +1,218 @@
+{% extends 'musteri/base.html' %}
+
+{% block title %}Dr. {{ doktor.ad }} {{ doktor.soyad }} - Doktor Detayı{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero-section" style="min-height: 300px;">
+    <div class="container">
+        <div class="hero-content text-center">
+            <h1>Dr. {{ doktor.ad }} {{ doktor.soyad }}</h1>
+            <p class="lead">{{ doktor.get_uzmanlik_display }}</p>
+        </div>
+    </div>
+</section>
+
+<!-- Doktor Profil -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Sol Taraf - Profil Bilgileri -->
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-lg sticky-top" style="top: 20px;">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-4">
+                            <div class="rounded-circle mx-auto d-inline-flex align-items-center justify-content-center" 
+                                 style="width: 150px; height: 150px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); color: white; font-size: 3rem; font-weight: bold;">
+                                {{ doktor.ad.0 }}{{ doktor.soyad.0 }}
+                            </div>
+                        </div>
+                        <h3 class="mb-2" style="color: var(--dark-color);">
+                            Dr. {{ doktor.ad }} {{ doktor.soyad }}
+                        </h3>
+                        <p class="text-primary mb-4">
+                            <i class="fas fa-stethoscope"></i> {{ doktor.get_uzmanlik_display }}
+                        </p>
+                        
+                        <hr>
+                        
+                        <div class="text-start">
+                            <div class="mb-3">
+                                <i class="fas fa-phone text-success"></i>
+                                <strong>Telefon:</strong><br>
+                                <a href="tel:{{ doktor.telefon }}" class="text-decoration-none">{{ doktor.telefon }}</a>
+                            </div>
+                            <div class="mb-3">
+                                <i class="fas fa-envelope text-primary"></i>
+                                <strong>E-posta:</strong><br>
+                                <a href="mailto:{{ doktor.email }}" class="text-decoration-none">{{ doktor.email }}</a>
+                            </div>
+                            <div class="mb-3">
+                                <i class="fas fa-certificate text-warning"></i>
+                                <strong>Diploma No:</strong><br>
+                                {{ doktor.diploma_no }}
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <a href="{% url 'musteri:randevu_al' %}" class="btn btn-primary-custom w-100 mb-2">
+                            <i class="fas fa-calendar-plus"></i> Randevu Al
+                        </a>
+                        <a href="{% url 'musteri:doktorlarimiz' %}" class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-arrow-left"></i> Doktor Listesi
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sağ Taraf - Eğitim ve Sertifikalar -->
+            <div class="col-lg-8">
+                <!-- Eğitim Geçmişi -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-0 pt-4">
+                        <h4 style="color: var(--dark-color);">
+                            <i class="fas fa-graduation-cap text-primary"></i> Eğitim Geçmişi
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        {% if egitimler %}
+                        <div class="timeline">
+                            {% for egitim in egitimler %}
+                            <div class="mb-4 pb-4 border-bottom">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="mb-1" style="color: var(--primary-color);">
+                                            {{ egitim.get_egitim_turu_display }}
+                                        </h5>
+                                        <h6 class="mb-2">{{ egitim.universite }}</h6>
+                                        <p class="mb-1"><strong>Bölüm:</strong> {{ egitim.bolum }}</p>
+                                        {% if egitim.ortalama %}
+                                        <p class="mb-1"><strong>Not Ortalaması:</strong> {{ egitim.ortalama }}</p>
+                                        {% endif %}
+                                        {% if egitim.aciklama %}
+                                        <p class="text-muted small mt-2">{{ egitim.aciklama }}</p>
+                                        {% endif %}
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-primary">
+                                            {{ egitim.baslangic_yili }} - {{ egitim.bitis_yili }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Eğitim bilgisi bulunmamaktadır.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Sertifikalar -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-0 pt-4">
+                        <h4 style="color: var(--dark-color);">
+                            <i class="fas fa-award text-warning"></i> Sertifikalar ve Başarılar
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        {% if sertifikalar %}
+                        <div class="row">
+                            {% for sertifika in sertifikalar %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card border h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-primary">
+                                            <i class="fas fa-certificate"></i> {{ sertifika.sertifika_adi }}
+                                        </h6>
+                                        <p class="card-text small mb-1">
+                                            <strong>Kurum:</strong> {{ sertifika.kurum }}
+                                        </p>
+                                        <p class="card-text small mb-1">
+                                            <strong>Tarih:</strong> {{ sertifika.tarih|date:"d.m.Y" }}
+                                        </p>
+                                        {% if sertifika.sertifika_no %}
+                                        <p class="card-text small mb-1">
+                                            <strong>Sertifika No:</strong> {{ sertifika.sertifika_no }}
+                                        </p>
+                                        {% endif %}
+                                        {% if sertifika.aciklama %}
+                                        <p class="card-text small text-muted mt-2">{{ sertifika.aciklama }}</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-certificate fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Sertifika bilgisi bulunmamaktadır.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Kongreler -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0 pt-4">
+                        <h4 style="color: var(--dark-color);">
+                            <i class="fas fa-users text-success"></i> Katıldığı Kongreler ve Seminerler
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        {% if kongreler %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Kongre/Seminer</th>
+                                        <th>Yer</th>
+                                        <th>Tarih</th>
+                                        <th>Katılım</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for kongre in kongreler %}
+                                    <tr>
+                                        <td><strong>{{ kongre.kongre_adi }}</strong></td>
+                                        <td>{{ kongre.yer }}</td>
+                                        <td>{{ kongre.tarih|date:"d.m.Y" }}</td>
+                                        <td>
+                                            {% if kongre.katilim_turu %}
+                                            <span class="badge bg-info">{{ kongre.katilim_turu }}</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Kongre/seminer bilgisi bulunmamaktadır.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
+    <div class="container text-center">
+        <h2 class="mb-4">Dr. {{ doktor.ad }} {{ doktor.soyad }} ile Randevu Alın</h2>
+        <p class="lead mb-4">Uzman doktorumuzdan randevu almak için hemen iletişime geçin</p>
+        <a href="{% url 'musteri:randevu_al' %}" class="btn btn-light btn-lg">
+            <i class="fas fa-calendar-plus"></i> Randevu Al
+        </a>
+    </div>
+</section>
+{% endblock %}

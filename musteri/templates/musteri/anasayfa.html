@@ -1,0 +1,265 @@
+{% extends 'musteri/base.html' %}
+
+{% block title %}Ana Sayfa - Diş Kliniği{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content">
+                <h1>Gülümsemeniz Bizim İşimiz</h1>
+                <p class="lead">Modern teknoloji ve uzman kadromuzla diş sağlığınız için en iyi hizmeti sunuyoruz.</p>
+                <a href="{% url 'musteri:randevu_al' %}" class="btn btn-primary-custom btn-lg me-3">
+                    <i class="fas fa-calendar-plus"></i> Hemen Randevu Al
+                </a>
+                <a href="{% url 'musteri:hakkimizda' %}" class="btn btn-light btn-lg">
+                    <i class="fas fa-info-circle"></i> Hakkımızda
+                </a>
+            </div>
+            <div class="col-lg-6 text-center d-none d-lg-block">
+                <i class="fas fa-tooth" style="font-size: 20rem; opacity: 0.3; color: white;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 mt-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Neden Bizi Tercih Etmelisiniz?</h2>
+            <p class="text-muted">Sizin için en iyisini sunuyoruz</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Uzman Kadro</h3>
+                    <p>Alanında uzman {{ aktif_doktorlar }} doktorumuz ile hizmetinizdeyiz.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-microscope"></i>
+                    <h3>Modern Teknoloji</h3>
+                    <p>Son teknoloji cihazlarımız ile en iyi tedaviyi sunuyoruz.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Hasta Memnuniyeti</h3>
+                    <p>%99 hasta memnuniyeti oranı ile güvenilir hizmet.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Esnek Randevu</h3>
+                    <p>Size uygun saatte randevu alma imkanı.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Hijyen & Sterilizasyon</h3>
+                    <p>Uluslararası standartlarda hijyen ve sterilizasyon.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Uygun Fiyatlar</h3>
+                    <p>Kaliteli hizmeti uygun fiyatlarla sunuyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Hizmetlerimiz</h2>
+            <p class="text-muted">Size sunduğumuz tedavi seçenekleri</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-teeth-open fa-3x text-primary mb-3"></i>
+                        <h5>Genel Diş Hekimliği</h5>
+                        <p class="text-muted small">Rutin kontroller ve temizlik işlemleri</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-tooth fa-3x text-success mb-3"></i>
+                        <h5>Ortodonti</h5>
+                        <p class="text-muted small">Tel tedavisi ve diş düzeltme</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-smile-beam fa-3x text-warning mb-3"></i>
+                        <h5>Estetik Diş Hekimliği</h5>
+                        <p class="text-muted small">Beyazlatma ve estetik işlemler</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-procedures fa-3x text-danger mb-3"></i>
+                        <h5>İmplant</h5>
+                        <p class="text-muted small">Diş implantı ve protez uygulamaları</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 my-5" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
+    <div class="container text-center">
+        <h2 class="mb-4">Randevunuzu Hemen Alın!</h2>
+        <p class="lead mb-4">Uzman doktorlarımızla tanışın ve diş sağlığınız için ilk adımı atın.</p>
+        <a href="{% url 'musteri:randevu_al' %}" class="btn btn-light btn-lg">
+            <i class="fas fa-calendar-check"></i> Randevu Al
+        </a>
+        <a href="{% url 'musteri:iletisim' %}" class="btn btn-outline-light btn-lg ms-3">
+            <i class="fas fa-phone"></i> Bizi Arayın
+        </a>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="stat-box">
+                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                    <h2 class="counter" style="color: var(--dark-color); font-weight: bold;">5000+</h2>
+                    <p class="text-muted">Mutlu Hasta</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-box">
+                    <i class="fas fa-user-md fa-3x text-success mb-3"></i>
+                    <h2 class="counter" style="color: var(--dark-color); font-weight: bold;">{{ aktif_doktorlar }}</h2>
+                    <p class="text-muted">Uzman Doktor</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-box">
+                    <i class="fas fa-award fa-3x text-warning mb-3"></i>
+                    <h2 class="counter" style="color: var(--dark-color); font-weight: bold;">15+</h2>
+                    <p class="text-muted">Yıllık Deneyim</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-box">
+                    <i class="fas fa-smile fa-3x text-danger mb-3"></i>
+                    <h2 class="counter" style="color: var(--dark-color); font-weight: bold;">99%</h2>
+                    <p class="text-muted">Memnuniyet Oranı</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Hasta Yorumları</h2>
+            <p class="text-muted">Hastalarımızın bizim hakkımızda söyledikleri</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted">"Çok memnun kaldım. Doktorlar çok ilgili ve profesyonel. Kesinlikle tavsiye ederim."</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" 
+                                 style="width: 50px; height: 50px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Ayşe Y.</h6>
+                                <small class="text-muted">Hasta</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted">"Yıllardır aradığım kliniği buldum. Hem uygun fiyat hem de kaliteli hizmet."</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" 
+                                 style="width: 50px; height: 50px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Mehmet K.</h6>
+                                <small class="text-muted">Hasta</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted">"Çocuğum için geldik, çok memnun kaldık. Çocuklara karşı çok sabırlılar."</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center" 
+                                 style="width: 50px; height: 50px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Zeynep A.</h6>
+                                <small class="text-muted">Hasta</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

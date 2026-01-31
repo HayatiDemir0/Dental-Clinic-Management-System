@@ -1,0 +1,217 @@
+{% extends 'musteri/base.html' %}
+
+{% block title %}İletişim - Diş Kliniği{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero-section" style="min-height: 300px;">
+    <div class="container">
+        <div class="hero-content text-center">
+            <h1>İletişim</h1>
+            <p class="lead">Bize ulaşın, size yardımcı olmaktan mutluluk duyarız</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Contact Info -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h4 class="mb-4" style="color: var(--dark-color);">
+                            <i class="fas fa-info-circle text-primary"></i> İletişim Bilgileri
+                        </h4>
+                        
+                        <div class="mb-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="me-3">
+                                    <i class="fas fa-map-marker-alt fa-2x text-danger"></i>
+                                </div>
+                                <div>
+                                    <h6>Adres</h6>
+                                    <p class="text-muted mb-0">
+                                        Atatürk Cad. No: 123<br>
+                                        Alsancak, Konak<br>
+                                        İzmir, Türkiye
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="me-3">
+                                    <i class="fas fa-phone fa-2x text-success"></i>
+                                </div>
+                                <div>
+                                    <h6>Telefon</h6>
+                                    <p class="text-muted mb-0">
+                                        +90 (232) 123 45 67<br>
+                                        +90 (532) 123 45 67
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="me-3">
+                                    <i class="fas fa-envelope fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h6>E-posta</h6>
+                                    <p class="text-muted mb-0">
+                                        info@disklinigi.com<br>
+                                        randevu@disklinigi.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="me-3">
+                                    <i class="fas fa-clock fa-2x text-warning"></i>
+                                </div>
+                                <div>
+                                    <h6>Çalışma Saatleri</h6>
+                                    <p class="text-muted mb-0">
+                                        <strong>Pazartesi - Cuma:</strong> 09:00 - 19:00<br>
+                                        <strong>Cumartesi:</strong> 09:00 - 17:00<br>
+                                        <strong>Pazar:</strong> Kapalı
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="mt-4">
+                            <h6 class="mb-3">Sosyal Medya</h6>
+                            <div class="d-flex gap-2">
+                                <a href="#" class="btn btn-outline-primary btn-sm">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-info btn-sm">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-danger btn-sm">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-primary btn-sm">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header text-white py-3" 
+                         style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+                        <h4 class="mb-0">
+                            <i class="fas fa-envelope"></i> Bize Mesaj Gönderin
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Adınız Soyadınız <span class="text-danger">*</span></label>
+                                    <input type="text" name="ad" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">E-posta <span class="text-danger">*</span></label>
+                                    <input type="email" name="email" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Konu <span class="text-danger">*</span></label>
+                                    <input type="text" name="konu" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Mesajınız <span class="text-danger">*</span></label>
+                                    <textarea name="mesaj" class="form-control" rows="6" required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary-custom btn-lg">
+                                    <i class="fas fa-paper-plane"></i> Mesajı Gönder
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row mt-4 g-3">
+                    <div class="col-md-6">
+                        <a href="{% url 'musteri:randevu_al' %}" class="text-decoration-none">
+                            <div class="card border-0 shadow-sm h-100 hover-card">
+                                <div class="card-body text-center p-4">
+                                    <i class="fas fa-calendar-plus fa-3x text-primary mb-3"></i>
+                                    <h5>Online Randevu</h5>
+                                    <p class="text-muted small mb-0">Hemen randevu oluşturun</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="tel:+902321234567" class="text-decoration-none">
+                            <div class="card border-0 shadow-sm h-100 hover-card">
+                                <div class="card-body text-center p-4">
+                                    <i class="fas fa-phone fa-3x text-success mb-3"></i>
+                                    <h5>Bizi Arayın</h5>
+                                    <p class="text-muted small mb-0">+90 (232) 123 45 67</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Konumumuz</h2>
+            <p class="text-muted">Bizi kolayca bulun</p>
+        </div>
+        
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3125.1087839303134!2d27.142826315403!3d38.41885797964842!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14bbd862a762cacd%3A0x628cbba1a59ce8fe!2sKonak%2C%20Alsancak%2C%20%C4%B0zmir!5e0!3m2!1str!2str!4v1234567890123!5m2!1str!2str" 
+                    width="100%" 
+                    height="450" 
+                    style="border:0; border-radius: 10px;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hover-card {
+        transition: all 0.3s;
+    }
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+    }
+</style>
+{% endblock %}

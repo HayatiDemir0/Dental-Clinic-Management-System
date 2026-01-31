@@ -1,0 +1,134 @@
+{% extends 'klinik/base.html' %}
+
+{% block title %}Ana Sayfa - Diş Hekimi{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 mb-3">
+            <i class="fas fa-chart-line text-primary"></i> Dashboard
+        </h1>
+        <p class="lead text-muted">Klinik genel durumu ve günlük özet</p>
+    </div>
+</div>
+
+<!-- İstatistik Kartları -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <i class="fas fa-users text-primary"></i>
+            <h3>{{ toplam_hasta }}</h3>
+            <p>Toplam Hasta</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <i class="fas fa-user-md text-success"></i>
+            <h3>{{ toplam_doktor }}</h3>
+            <p>Aktif Doktor</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <i class="fas fa-calendar-check text-warning"></i>
+            <h3>{{ bu_ay_randevu }}</h3>
+            <p>Bu Ay Randevu</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <i class="fas fa-lira-sign text-danger"></i>
+            <h3>{{ bu_ay_gelir|floatformat:0 }}</h3>
+            <p>Bu Ay Gelir (₺)</p>
+        </div>
+    </div>
+</div>
+
+<!-- Bugünkü Randevular -->
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-calendar-day"></i> Bugünkü Randevular
+            </div>
+            <div class="card-body">
+                {% if bugunun_randevulari %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Saat</th>
+                                <th>Hasta</th>
+                                <th>Doktor</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for randevu in bugunun_randevulari %}
+                            <tr>
+                                <td><strong>{{ randevu.saat|time:"H:i" }}</strong></td>
+                                <td>{{ randevu.hasta }}</td>
+                                <td>{{ randevu.doktor }}</td>
+                                <td>
+                                    {% if randevu.durum == 'bekliyor' %}
+                                    <span class="badge bg-warning">Bekliyor</span>
+                                    {% elif randevu.durum == 'onaylandi' %}
+                                    <span class="badge bg-primary">Onaylandı</span>
+                                    {% elif randevu.durum == 'tamamlandi' %}
+                                    <span class="badge bg-success">Tamamlandı</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">İptal</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Bugün için randevu bulunmamaktadır.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Son Eklenen Hastalar -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-user-plus"></i> Son Eklenen Hastalar
+            </div>
+            <div class="card-body">
+                {% if son_hastalar %}
+                <ul class="list-group list-group-flush">
+                    {% for hasta in son_hastalar %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ hasta.ad }} {{ hasta.soyad }}</strong><br>
+                            <small class="text-muted">{{ hasta.telefon }}</small>
+                        </div>
+                        <a href="{% url 'klinik:hasta_detay' hasta.pk %}" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted text-center">Henüz hasta eklenmemiş.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-body text-center">
+                <i class="fas fa-exclamation-circle fa-2x text-warning mb-3"></i>
+                <h5>{{ bekleyen_randevular }}</h5>
+                <p class="text-muted mb-0">Bekleyen Randevu</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

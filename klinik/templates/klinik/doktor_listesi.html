@@ -1,0 +1,112 @@
+{% extends 'klinik/base.html' %}
+
+{% block title %}Doktor Listesi - Yönetim{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 mb-3">
+            <i class="fas fa-user-md text-success"></i> Doktor Listesi
+        </h1>
+    </div>
+</div>
+
+<!-- Doktorlar Kartları -->
+<div class="row">
+    {% if doktorlar %}
+    {% for doktor in doktorlar %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <div class="rounded-circle mx-auto d-inline-flex align-items-center justify-content-center" 
+                         style="width: 100px; height: 100px; background: linear-gradient(135deg, #198754, #20c997); color: white; font-size: 2.5rem; font-weight: bold;">
+                        {{ doktor.ad.0 }}{{ doktor.soyad.0 }}
+                    </div>
+                </div>
+                
+                <h4 class="mb-2">Dr. {{ doktor.ad }} {{ doktor.soyad }}</h4>
+                <p class="text-primary mb-3">
+                    <i class="fas fa-stethoscope"></i> {{ doktor.get_uzmanlik_display }}
+                </p>
+                
+                <hr>
+                
+                <div class="text-start">
+                    <p class="mb-2">
+                        <i class="fas fa-phone text-success"></i>
+                        <strong>Telefon:</strong> {{ doktor.telefon }}
+                    </p>
+                    <p class="mb-2">
+                        <i class="fas fa-envelope text-primary"></i>
+                        <strong>E-posta:</strong> {{ doktor.email }}
+                    </p>
+                    <p class="mb-2">
+                        <i class="fas fa-certificate text-warning"></i>
+                        <strong>Diploma No:</strong> {{ doktor.diploma_no }}
+                    </p>
+                    <p class="mb-0">
+                        <i class="fas fa-circle {% if doktor.aktif %}text-success{% else %}text-danger{% endif %}"></i>
+                        <strong>Durum:</strong> 
+                        {% if doktor.aktif %}
+                        <span class="badge bg-success">Aktif</span>
+                        {% else %}
+                        <span class="badge bg-danger">Pasif</span>
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <hr>
+                
+                <div class="d-grid gap-2">
+                    <a href="/admin/klinik/doktor/{{ doktor.pk }}/change/" class="btn btn-warning" target="_blank">
+                        <i class="fas fa-edit"></i> Düzenle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="col-12">
+        <div class="text-center py-5">
+            <i class="fas fa-user-md fa-5x text-muted mb-4"></i>
+            <h4 class="text-muted">Henüz doktor bulunmamaktadır.</h4>
+            <a href="/admin/klinik/doktor/add/" class="btn btn-success mt-3" target="_blank">
+                <i class="fas fa-plus"></i> İlk Doktoru Ekle
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- İstatistikler -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-bar text-primary"></i> Doktor İstatistikleri
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h2 class="text-primary">{{ doktorlar.count }}</h2>
+                        <p class="text-muted">Toplam Doktor</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h2 class="text-success">{{ doktorlar|length }}</h2>
+                        <p class="text-muted">Aktif Doktor</p>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/admin/klinik/doktor/add/" class="btn btn-success btn-lg mt-2" target="_blank">
+                            <i class="fas fa-plus"></i> Yeni Doktor
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
